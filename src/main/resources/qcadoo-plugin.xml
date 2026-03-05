@@ -32,6 +32,9 @@
 		<localization:translation path="locales" />
 		
 		<model:model model="doji" resource="model/doji.xml" />
+		<model:model model="productionOrder" resource="model/productionOrder/productionOrder.xml" />
+		<model:model model="productionOrderContext" resource="model/productionOrder/productionOrderContext.xml" />
+		<model:model model="productionOrderListDto" resource="model/productionOrder/productionOrderListDto.xml" />
 		
 		<menu:menu-category name="doji" />
 
