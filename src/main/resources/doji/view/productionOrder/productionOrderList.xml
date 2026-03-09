@@ -99,21 +99,21 @@
                             <option type="fullscreen" value="true"/>
                             <!-- <option type="height" value="600"/> -->
 
-                            <!-- <criteriaModifier class="com.fti.qm.criteriaModifiers.QICCriteriaModifiersCMP" method="showQICFromContext"/> -->
+                             <criteriaModifier class="com.fti.doji.criteriaModifiers.POCriteriaModifiersCMP" method="showPOFromContext"/>
                         </component>
                     </layoutElement>
 
                 </component>
-                <!-- <listener event="confirmContext" method="confirmContext" class="com.fti.qm.listeners.QualityInspectionCommandListListeners"/> -->
+                 <listener event="confirmContext" method="confirmContext" class="com.fti.doji.listeners.ProductionOrderListListeners"/>
             </component>
         </windowTab>
         <option type="fixedHeight" value="fasle"/>
         <option type="header" value="false"/>
 
-        <!-- <listener event="resetContext" method="resetContextDirect" class="com.fti.qm.listeners.QualityInspectionCommandListListeners"/> -->
+         <listener event="resetContext" method="resetContextDirect" class="com.fti.doji.listeners.ProductionOrderListListeners"/>
     </component>
 
     <hooks>
-        <!-- <beforeRender class="com.fti.qm.hooks.QICHooks" method="onBeforeRenderQICListView"/> -->
+         <beforeRender class="com.fti.doji.hooks.POHooks" method="onBeforeRenderPOListView"/>
     </hooks>
 </view>

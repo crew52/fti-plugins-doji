@@ -1,7 +1,7 @@
 package com.fti.doji.constants.productionOrder;
 
-public final class POListDto {
-    private POListDto() {
+public final class POListDtoFields {
+    private POListDtoFields() {
     }
     public static final String PO_NUMBER = "poNumber";
 
