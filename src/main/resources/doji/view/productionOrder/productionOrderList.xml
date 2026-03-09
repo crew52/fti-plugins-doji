@@ -59,7 +59,7 @@
 					]]>
                 </script>
 
-                <component type="gridLayout" name="gridLayout" columns="5" rows="15" hasBorders="false">
+                <component type="gridLayout" name="gridLayout" reference="gridLayout" columns="5" rows="15" hasBorders="false">
                     <layoutElement column="1" row="1">
                         <component type="select" name="goldType" field="goldType" reference="goldType"/>
                     </layoutElement>
@@ -97,23 +97,29 @@
 
                             <option type="order" column="poNumber" direction="desc"/>
                             <option type="fullscreen" value="true"/>
-                            <!-- <option type="height" value="600"/> -->
 
-                             <criteriaModifier class="com.fti.doji.criteriaModifiers.POCriteriaModifiersCMP" method="showPOFromContext"/>
+                            <option type="footerRow" value="true"/>
+                            <option type="columnsToSummary" value="quantity,weight"/>
+
+                            <option type="multiSearch" value="poNumber,productCode,productName"/>
+
+                            <option type="autoRefresh" value="true"/>
+
+                            <criteriaModifier class="com.fti.doji.criteriaModifiers.POCriteriaModifiersCMP" method="showPOFromContext"/>
                         </component>
                     </layoutElement>
 
                 </component>
-                 <listener event="confirmContext" method="confirmContext" class="com.fti.doji.listeners.ProductionOrderListListeners"/>
+                <listener event="confirmContext" method="confirmContext" class="com.fti.doji.listeners.ProductionOrderListListeners"/>
             </component>
         </windowTab>
         <option type="fixedHeight" value="fasle"/>
         <option type="header" value="false"/>
 
-         <listener event="resetContext" method="resetContextDirect" class="com.fti.doji.listeners.ProductionOrderListListeners"/>
+        <listener event="resetContext" method="resetContextDirect" class="com.fti.doji.listeners.ProductionOrderListListeners"/>
     </component>
 
     <hooks>
-         <beforeRender class="com.fti.doji.hooks.POHooks" method="onBeforeRenderPOListView"/>
+        <beforeRender class="com.fti.doji.hooks.POHooks" method="onBeforeRenderPOListView"/>
     </hooks>
 </view>
