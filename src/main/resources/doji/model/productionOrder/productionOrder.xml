@@ -34,7 +34,7 @@
             <validatesLength max="255"/>
         </string>
 
-        <enum name="inspectionStatus" values="01CHUA_CAN"/>
+        <enum name="inspectionStatus" values="01CHUA_CAN,02DA_CAN"/>
 
         <enum name="status" values="01CHO_XU_LY,02DANG_XU_LY,03HOAN_THANH"/>
 

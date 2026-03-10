@@ -34,7 +34,7 @@
                         <component type="input" name="worker" field="worker" reference="worker" defaultEnabled="never"/>
                     </layoutElement>
                     <layoutElement column="1" row="6">
-                        <component type="select" name="status" field="status" reference="status" defaultEnabled="never"/>
+                        <component type="select" name="status" field="status" reference="status"/>
                     </layoutElement>
 
                     <layoutElement column="1" row="7" height="2">
