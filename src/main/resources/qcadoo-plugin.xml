@@ -42,6 +42,7 @@
 		<menu:menu-item name="productionOrder" category="doji" view="productionOrderList" />
 
 		<view:view resource="view/productionOrder/productionOrderList.xml" />
+		<view:view resource="view/productionOrder/productionOrderDetails.xml" />
 
 		<view:resource uri="public/**/*" />
 

@@ -75,7 +75,7 @@
 
                     <layoutElement column="1" row="3" width="5" height="12">
                         <component type="grid" name="productionOrderListDtos" reference="grid" field="#{form}.productionOrderListDtos">
-                            <option type="column" name="poNumber" fields="poNumber"/>
+                            <option type="column" name="poNumber" fields="poNumber" link="true"/>
                             <option type="column" name="productCode" fields="productCode"/>
                             <option type="column" name="productName" fields="productName"/>
                             <option type="column" name="customerName" fields="customerName"/>
@@ -88,8 +88,8 @@
                             <option type="column" name="inspectionStatus" fields="inspectionStatus"/>
                             <option type="column" name="status" fields="status"/>
 
-                            <!-- <option type="correspondingView" value="qm/qualityInspectionCommandDetailsRe" />
-                            <option type="correspondingComponent" value="form" /> -->
+                            <option type="correspondingView" value="doji/productionOrderDetails" />
+                            <option type="correspondingComponent" value="form" />
 
                             <option type="searchable" value="poNumber,productCode,productName,customerName,date,goldType,operationType,quantity,weight,worker,inspectionStatus,status"/>
                             <option type="orderable" value="poNumber,productCode,productName,customerName,date,goldType,operationType,quantity,weight,worker,inspectionStatus,status"/>
@@ -104,6 +104,8 @@
                             <option type="multiSearch" value="poNumber,productCode,productName"/>
 
                             <option type="autoRefresh" value="true"/>
+
+                            <rowStyleResolver class="com.fti.doji.resolvers.PORowStyleResolver" method="resolveRowStyle"/>
 
                             <criteriaModifier class="com.fti.doji.criteriaModifiers.POCriteriaModifiersCMP" method="showPOFromContext"/>
                         </component>

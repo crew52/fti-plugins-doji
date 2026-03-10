@@ -1,0 +1,97 @@
+<view name="productionOrderDetails" modelName="productionOrder"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://schema.qcadoo.org/view" xsi:schemaLocation="http://schema.qcadoo.org/view http://schema.qcadoo.org/view.xsd">
+    <component type="window" name="window">
+        <ribbon>
+            <group name="navigation">
+                <bigButton name="back" icon="backIcon24.png" state="enabled" action="#{window}.performBack" id="qicBackButton" />
+            </group>
+            <group name="actions">
+                <bigButton name="save" icon="saveIcon24.png" state="enabled" action="#{form}.performSave;" accesskey="s" />
+                <smallButton name="saveBack" icon="saveBackIcon16.png" state="enabled" action="#{form}.performSave; #{window}.performBack;" />
+                <smallButton name="cancel" icon="cancelIcon16.png" state="enabled" action="#{form}.performCancel;" accesskey="x" />
+                <bigButton name="refresh" icon="updateIcon24.png" state="enabled" action="#{form}.performRefresh;" accesskey="r" />
+            </group>
+        </ribbon>
+        <windowTab name="mainTab" reference="mainTab">
+            <component type="form" name="productionOrderDetail" reference="form">
+                <component type="gridLayout" name="gridLayout" columns="3" rows="8">
+                    <layoutElement column="1" row="1">
+                        <component type="input" name="productCode" field="productCode" reference="productCode" defaultEnabled="never">
+                            <option type="alignment" value="right" />
+                        </component>
+                    </layoutElement>
+                    <layoutElement column="1" row="2">
+                        <component type="input" name="quantity" field="quantity" reference="quantity" defaultEnabled="never"/>
+                    </layoutElement>
+                    <layoutElement column="1" row="3">
+                        <component type="input" name="weight" field="weight" reference="weight" defaultEnabled="never"/>
+                    </layoutElement>
+                    <layoutElement column="1" row="4">
+                        <component type="select" name="operationType" field="operationType" reference="operationType" defaultEnabled="never"/>
+                    </layoutElement>
+                    <layoutElement column="1" row="5">
+                        <component type="input" name="worker" field="worker" reference="worker" defaultEnabled="never"/>
+                    </layoutElement>
+                    <layoutElement column="1" row="6">
+                        <component type="select" name="status" field="status" reference="status" defaultEnabled="never"/>
+                    </layoutElement>
+
+                    <layoutElement column="1" row="7" height="2">
+                        <component type="textarea" name="note" field="note" reference="note"/>
+                    </layoutElement>
+
+                    <layoutElement column="2" row="1" height="3">
+                        <component type="borderLayout" name="borderLayoutInProduct" reference="borderLayoutInProduct">
+                            <option type="label" value="inProduct"/>
+                            <component type="gridLayout" name="gridLayout" columns="1" rows="3">
+                                <layoutElement column="1" row="1">
+                                    <component type="input" name="productName" field="productName" reference="productName" defaultEnabled="never"/>
+                                </layoutElement>
+                                <layoutElement column="1" row="2">
+                                    <component type="input" name="poNumber" field="poNumber" reference="poNumber" defaultEnabled="never"/>
+                                </layoutElement>
+                                <layoutElement column="1" row="3">
+                                    <component type="calendar" name="date" field="date" reference="date" defaultEnabled="never"/>
+                                </layoutElement>
+                            </component>
+                        </component>
+                    </layoutElement>
+
+                    <layoutElement column="3" row="1" height="5">
+                        <component type="borderLayout" name="borderLayoutInOrder" reference="borderLayoutInOrder">
+                            <option type="label" value="inOrder"/>
+                            <component type="gridLayout" name="gridLayout" columns="1" rows="5">
+                                <layoutElement column="1" row="1">
+                                    <component type="input" name="customerName" field="customerName" reference="customerName" defaultEnabled="never"/>
+                                </layoutElement>
+                                <layoutElement column="1" row="2">
+                                    <component type="calendar" name="receiveDate" field="receiveDate" reference="receiveDate" defaultEnabled="never"/>
+                                </layoutElement>
+                                <layoutElement column="1" row="3">
+                                    <component type="calendar" name="dueDate" field="dueDate" reference="dueDate" defaultEnabled="never"/>
+                                </layoutElement>
+                                <layoutElement column="1" row="4">
+                                    <component type="select" name="priority" field="priority" reference="priority" defaultEnabled="never"/>
+                                </layoutElement>
+                                <layoutElement column="1" row="5">
+                                    <component type="select" name="orderStatus" field="orderStatus" reference="orderStatus" defaultEnabled="never"/>
+                                </layoutElement>
+                            </component>
+                        </component>
+                    </layoutElement>
+
+                </component>
+                <option type="header" value="true"/>
+                <option type="expression" value="#productCode" />
+                <!-- <listener event="downloadAttachment" method="downloadAttachment" class="com.fti.qm.listeners.AttachmentsListeners"/>
+                <listener event="transferWarehouse" method="transferWarehouse" class="com.fti.qm.listeners.QICWarehouseTransferListeners"/> -->
+            </component>
+        </windowTab>
+    </component>
+
+    <hooks>
+        <!-- <beforeRender class="com.fti.qm.hooks.QICDetailsHooksRe" method="beforeRender"/>
+        <beforeRender class="com.fti.qm.hooks.standard.QICDetailsHooks" method="setQICIdForMultiUploadField"/> -->
+    </hooks>
+</view>

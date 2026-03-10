@@ -38,6 +38,14 @@
 
         <enum name="status" values="01CHO_XU_LY,02DANG_XU_LY,03HOAN_THANH"/>
 
+        <date name="receiveDate"/>
+        <date name="dueDate"/>
+        <enum name="priority" values="01CAO,02TRUNG_BINH,03THAP"/>
+        <enum name="orderStatus" values="01DANG_SAN_XUAT"/>
+
+        <string name="note">
+            <validatesLength max="500"/>
+        </string>
         <belongsTo name="productionOrderContext" plugin="doji" model="productionOrderContext"/>
 
     </fields>
