@@ -47,7 +47,6 @@
             <validatesLength max="500"/>
         </string>
         <belongsTo name="productionOrderContext" plugin="doji" model="productionOrderContext"/>
-
     </fields>
 
     <identifier expression="#poNumber + ' - ' + #productCode"/>

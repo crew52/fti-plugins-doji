@@ -12,7 +12,13 @@
                 <smallButton name="cancel" icon="cancelIcon16.png" state="enabled" action="#{form}.performCancel;" accesskey="x" />
                 <bigButton name="refresh" icon="updateIcon24.png" state="enabled" action="#{form}.performRefresh;" accesskey="r" />
             </group>
+
+            <group name="managements">
+                <bigButton name="changeStatus" state="enabled" icon="updateIcon24.png" action="#{window}.fireEvent(changeStatus);"/>
+                <bigButton name="changeWeight" state="enabled" icon="weightIcon24.png" action="#{window}.fireEvent(changeWeight);"/>
+            </group>
         </ribbon>
+
         <windowTab name="mainTab" reference="mainTab">
             <component type="form" name="productionOrderDetail" reference="form">
                 <component type="gridLayout" name="gridLayout" columns="3" rows="8">
@@ -25,16 +31,16 @@
                         <component type="input" name="quantity" field="quantity" reference="quantity" defaultEnabled="never"/>
                     </layoutElement>
                     <layoutElement column="1" row="3">
-                        <component type="input" name="weight" field="weight" reference="weight" defaultEnabled="never"/>
+                        <component type="input" name="weight" field="weight" reference="weight" defaultEnabled="false"/>
                     </layoutElement>
                     <layoutElement column="1" row="4">
                         <component type="select" name="operationType" field="operationType" reference="operationType" defaultEnabled="never"/>
                     </layoutElement>
                     <layoutElement column="1" row="5">
-                        <component type="input" name="worker" field="worker" reference="worker" defaultEnabled="never"/>
+                        <component type="input" name="worker" field="worker" reference="worker" defaultEnabled="false"/>
                     </layoutElement>
                     <layoutElement column="1" row="6">
-                        <component type="select" name="status" field="status" reference="status"/>
+                        <component type="select" name="status" field="status" reference="status" defaultEnabled="false"/>
                     </layoutElement>
 
                     <layoutElement column="1" row="7" height="2">
@@ -84,14 +90,15 @@
                 </component>
                 <option type="header" value="true"/>
                 <option type="expression" value="#productCode" />
-                <!-- <listener event="downloadAttachment" method="downloadAttachment" class="com.fti.qm.listeners.AttachmentsListeners"/>
-                <listener event="transferWarehouse" method="transferWarehouse" class="com.fti.qm.listeners.QICWarehouseTransferListeners"/> -->
+
             </component>
+
         </windowTab>
+
+        <listener event="changeStatus" class="com.fti.doji.listeners.PODetailsListeners" method="changeStatus"/>
+        <listener event="changeWeight" class="com.fti.doji.listeners.PODetailsListeners" method="changeWeight"/>
     </component>
 
     <hooks>
-        <!-- <beforeRender class="com.fti.qm.hooks.QICDetailsHooksRe" method="beforeRender"/>
-        <beforeRender class="com.fti.qm.hooks.standard.QICDetailsHooks" method="setQICIdForMultiUploadField"/> -->
     </hooks>
 </view>
