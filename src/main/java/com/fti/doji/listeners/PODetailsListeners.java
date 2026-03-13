@@ -98,4 +98,13 @@ public class PODetailsListeners {
         view.addMessage("doji.productionOrder.weight.saved",
                 ComponentState.MessageType.SUCCESS);
     }
+
+    public void printPO(final ViewDefinitionState view, final ComponentState state, final String[] args) {
+        FormComponent poForm = (FormComponent) view.getComponentByReference(QcadooViewConstants.L_FORM);
+
+        Entity po = poForm.getEntity();
+
+        view.redirectTo("/doji/productionOrder." + args[0] + "?id=" + po.getId(), true, false);
+    }
+
 }

@@ -16,6 +16,7 @@
             <group name="managements">
                 <bigButton name="changeStatus" state="enabled" icon="updateIcon24.png" action="#{window}.fireEvent(changeStatus);"/>
                 <bigButton name="changeWeight" state="enabled" icon="weightIcon24.png" action="#{window}.fireEvent(changeWeight);"/>
+                <bigButton name="printPdf" icon="pdfIcon24.png" action="#{form}.fireEvent(printPO,pdf);" state="enabled"/>
             </group>
         </ribbon>
 
@@ -91,6 +92,7 @@
                 <option type="header" value="true"/>
                 <option type="expression" value="#productCode" />
 
+                <listener event="printPO" class="com.fti.doji.listeners.PODetailsListeners" method="printPO"/>
             </component>
 
         </windowTab>
