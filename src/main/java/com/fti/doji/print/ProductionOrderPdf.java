@@ -22,6 +22,47 @@ import com.qcadoo.report.api.pdf.ReportPdfView;
 
 @Component(value = "productionOrderPdf")
 public class ProductionOrderPdf extends ReportPdfView{
+
+    // ===== TITLES =====
+    private static final String TITLE_ORDER = "PHIẾU CÔNG ĐOẠN SẢN XUẤT";
+    private static final String TITLE_PRODUCT = "THÔNG TIN SẢN PHẨM";
+    private static final String TITLE_PRODUCT_ORDER = "THÔNG TIN ĐƠN HÀNG";
+    private static final String TITLE_NOTE = "GHI CHÚ";
+
+    // ===== COMPANY INFO =====
+    private static final String COMPANY_NAME = "CÔNG TY VÀNG BẠC DOJI";
+    private static final String COMPANY_ADDRESS = "Địa chỉ: 319 Võ Văn Tần, P.5, Q.3, TP.HCM";
+    private static final String COMPANY_CONTACT = "Điện thoại: (028) 3930 3456 | Email: info@doji.vn";
+
+    // ===== ORDER INFO LABEL =====
+    private static final String LABEL_PO_NUMBER = "Số đơn hàng:";
+    private static final String LABEL_CUSTOMER = "Khách hàng:";
+    private static final String LABEL_RECEIVE_DATE = "Ngày nhận:";
+    private static final String LABEL_DUE_DATE = "Ngày trả:";
+    private static final String LABEL_ORDER_STATUS = "Trạng thái:";
+    private static final String LABEL_PRIORITY = "Độ ưu tiên:";
+
+    // ===== PRODUCT INFO LABEL =====
+    private static final String LABEL_PRODUCT_CODE = "Mã hàng:";
+    private static final String LABEL_OPERATION = "Công đoạn:";
+    private static final String LABEL_PRODUCTION_DATE = "Ngày sản xuất:";
+    private static final String LABEL_WORKER = "Thợ phụ trách:";
+    private static final String LABEL_WEIGHT = "Khối lượng ban đầu:";
+    private static final String LABEL_PRODUCT_STATUS = "Trạng thái:";
+
+    // ===== SIGNATURE =====
+    private static final String SIGN_CREATOR = "Người lập phiếu";
+    private static final String SIGN_WORKER = "Thợ phụ trách";
+    private static final String SIGN_MANAGER = "Quản đốc xưởng";
+    private static final String SIGN_NOTE = "(Ký và ghi rõ họ tên)";
+
+    // ===== FOOTER =====
+    private static final String PRINT_DATE_LABEL = "Ngày in: ";
+    private static final String FOOTER_NOTE = "Phiếu này chỉ có giá trị khi có đầy đủ chữ ký xác nhận";
+
+    // ===== OTHER =====
+    private static final String WEIGHT_UNIT = " chỉ";
+
     @Autowired
     private TranslationService translationService;
 
@@ -80,16 +121,16 @@ public class ProductionOrderPdf extends ReportPdfView{
     private void addCompanyInfo(Document document) throws DocumentException {
 
         // COMPANY NAME
-        Paragraph company = new Paragraph("CÔNG TY VÀNG BẠC DOJI", FontUtils.getDejavuBold10Dark());
+        Paragraph company = new Paragraph(COMPANY_NAME, FontUtils.getDejavuBold10Dark());
         company.setSpacingAfter(5);
         document.add(company);
 
         // ADDRESS
-        Paragraph address = new Paragraph("Địa chỉ: 319 Võ Văn Tần, P.5, Q.3, TP.HCM", FontUtils.getDejavuRegular9Dark());
+        Paragraph address = new Paragraph(COMPANY_ADDRESS, FontUtils.getDejavuRegular9Dark());
         document.add(address);
 
         // CONTACT
-        Paragraph contact = new Paragraph("Điện thoại: (028) 3930 3456 | Email: info@doji.vn", FontUtils.getDejavuRegular9Dark()
+        Paragraph contact = new Paragraph(COMPANY_CONTACT, FontUtils.getDejavuRegular9Dark()
         );
         contact.setSpacingAfter(15);
 
@@ -99,12 +140,12 @@ public class ProductionOrderPdf extends ReportPdfView{
     private void addProductionOrderInfo(Document document, Entity productionOrder, Locale locale) throws DocumentException {
 
         // ===== TITLE =====
-        Paragraph title = new Paragraph("PHIẾU CÔNG ĐOẠN SẢN XUẤT", FontUtils.getDejavuBold10Dark());
+        Paragraph title = new Paragraph(TITLE_ORDER, FontUtils.getDejavuBold10Dark());
         title.setSpacingAfter(10);
         document.add(title);
 
         // ===== ORDER INFO HEADER =====
-        Paragraph orderHeader = new Paragraph("THÔNG TIN ĐƠN HÀNG", FontUtils.getDejavuBold10Dark());
+        Paragraph orderHeader = new Paragraph(TITLE_PRODUCT_ORDER, FontUtils.getDejavuBold10Dark());
         orderHeader.setSpacingAfter(8);
         document.add(orderHeader);
 
@@ -113,12 +154,12 @@ public class ProductionOrderPdf extends ReportPdfView{
         table.setWidthPercentage(60);
         table.setSpacingAfter(10);
 
-        addRow(table, "Số đơn hàng:", productionOrder.getStringField("poNumber"));
-        addRow(table, "Khách hàng:", productionOrder.getStringField("customerName"));
-        addRow(table, "Ngày nhận:", DATE_FORMAT.format(productionOrder.getDateField("receiveDate")));
-        addRow(table, "Ngày trả:", DATE_FORMAT.format(productionOrder.getDateField("dueDate")));
-        addRow(table, "Trạng thái:", translationService.translate("doji.productionOrder.orderStatus.value." + productionOrder.getStringField("orderStatus"), locale));
-        addRow(table, "Độ ưu tiên:", translationService.translate("doji.productionOrder.priority.value." + productionOrder.getStringField("priority"), locale));
+        addRow(table, LABEL_PO_NUMBER, productionOrder.getStringField("poNumber"));
+        addRow(table, LABEL_CUSTOMER, productionOrder.getStringField("customerName"));
+        addRow(table, LABEL_RECEIVE_DATE, DATE_FORMAT.format(productionOrder.getDateField("receiveDate")));
+        addRow(table, LABEL_DUE_DATE, DATE_FORMAT.format(productionOrder.getDateField("dueDate")));
+        addRow(table, LABEL_ORDER_STATUS, translationService.translate("doji.productionOrder.orderStatus.value." + productionOrder.getStringField("orderStatus"), locale));
+        addRow(table, LABEL_PRIORITY, translationService.translate("doji.productionOrder.priority.value." + productionOrder.getStringField("priority"), locale));
 
         document.add(table);
     }
@@ -126,7 +167,7 @@ public class ProductionOrderPdf extends ReportPdfView{
     private void addProductInfo(Document document, Entity productionOrder, Locale locale) throws DocumentException {
 
         // ===== TITLE =====
-        Paragraph productHeader = new Paragraph("THÔNG TIN SẢN PHẨM", FontUtils.getDejavuBold10Dark());
+        Paragraph productHeader = new Paragraph(TITLE_PRODUCT, FontUtils.getDejavuBold10Dark());
         productHeader.setSpacingBefore(10);
         productHeader.setSpacingAfter(8);
 
@@ -135,16 +176,16 @@ public class ProductionOrderPdf extends ReportPdfView{
         PdfPTable table = new PdfPTable(2);
         table.setWidthPercentage(60);
 
-        addRow(table, "Mã hàng:", productionOrder.getStringField("productCode"));
-        addRow(table, "Công đoạn:", translationService.translate("doji.productionOrder.operationType.value." + productionOrder.getStringField("operationType"), locale));
-        addRow(table, "Ngày sản xuất:", DATE_FORMAT.format(productionOrder.getDateField("date")));
-        addRow(table, "Thợ phụ trách:", productionOrder.getStringField("worker"));
+        addRow(table, LABEL_PRODUCT_CODE, productionOrder.getStringField("productCode"));
+        addRow(table, LABEL_OPERATION, translationService.translate("doji.productionOrder.operationType.value." + productionOrder.getStringField("operationType"), locale));
+        addRow(table, LABEL_PRODUCTION_DATE, DATE_FORMAT.format(productionOrder.getDateField("date")));
+        addRow(table, LABEL_WORKER, productionOrder.getStringField("worker"));
         BigDecimal weight = productionOrder.getDecimalField("weight");
 
-        String weightText = weight != null ? weight.stripTrailingZeros().toPlainString() + " chỉ" : "";
+        String weightText = weight != null ? weight.stripTrailingZeros().toPlainString() + WEIGHT_UNIT : "";
 
-        addRow(table, "Khối lượng ban đầu:", weightText);
-        addRow(table, "Trạng thái:", translationService.translate("doji.productionOrder.status.value." + productionOrder.getStringField("status"), locale));
+        addRow(table, LABEL_WEIGHT, weightText);
+        addRow(table, LABEL_PRODUCT_STATUS, translationService.translate("doji.productionOrder.status.value." + productionOrder.getStringField("status"), locale));
 
         document.add(table);
     }
@@ -163,7 +204,7 @@ public class ProductionOrderPdf extends ReportPdfView{
 
     private void addNote(Document document, Entity productionOrder) throws DocumentException {
 
-        Paragraph noteHeader = new Paragraph("GHI CHÚ", FontUtils.getDejavuBold10Dark());
+        Paragraph noteHeader = new Paragraph(TITLE_NOTE, FontUtils.getDejavuBold10Dark());
         noteHeader.setSpacingBefore(15);
         noteHeader.setSpacingAfter(5);
 
@@ -189,9 +230,9 @@ public class ProductionOrderPdf extends ReportPdfView{
 
         signTable.setSpacingBefore(20);
 
-        addSignatureCell(signTable, "Người lập phiếu");
-        addSignatureCell(signTable, "Thợ phụ trách");
-        addSignatureCell(signTable, "Quản đốc xưởng");
+        addSignatureCell(signTable, SIGN_CREATOR);
+        addSignatureCell(signTable, SIGN_WORKER);
+        addSignatureCell(signTable, SIGN_MANAGER);
 
         document.add(signTable);
     }
@@ -205,7 +246,7 @@ public class ProductionOrderPdf extends ReportPdfView{
         Paragraph role = new Paragraph(title, FontUtils.getDejavuBold9Dark());
         role.setAlignment(Element.ALIGN_CENTER);
 
-        Paragraph signLine = new Paragraph("(Ký và ghi rõ họ tên)", FontUtils.getDejavuRegular9Dark());
+        Paragraph signLine = new Paragraph(SIGN_NOTE, FontUtils.getDejavuRegular9Dark());
         signLine.setAlignment(Element.ALIGN_CENTER);
         signLine.setSpacingBefore(5);
 
@@ -225,11 +266,11 @@ public class ProductionOrderPdf extends ReportPdfView{
 
         String printTime = sdf.format(new Date());
 
-        Paragraph printDate = new Paragraph("Ngày in: " + printTime, FontUtils.getDejavuRegular9Dark());
+        Paragraph printDate = new Paragraph(PRINT_DATE_LABEL + printTime, FontUtils.getDejavuRegular9Dark());
 
         printDate.setSpacingBefore(20);
 
-        Paragraph note = new Paragraph("Phiếu này chỉ có giá trị khi có đầy đủ chữ ký xác nhận", FontUtils.getDejavuRegular9Dark());
+        Paragraph note = new Paragraph(FOOTER_NOTE, FontUtils.getDejavuRegular9Dark());
 
         document.add(printDate);
         document.add(note);
