@@ -6,6 +6,10 @@ import com.qcadoo.view.api.ComponentState;
 import com.qcadoo.view.api.ViewDefinitionState;
 import com.qcadoo.view.api.components.FieldComponent;
 import com.qcadoo.view.api.components.FormComponent;
+import com.qcadoo.view.api.components.WindowComponent;
+import com.qcadoo.view.api.ribbon.Ribbon;
+import com.qcadoo.view.api.ribbon.RibbonGroup;
+import com.qcadoo.view.api.ribbon.RibbonActionItem;
 import com.qcadoo.view.constants.QcadooViewConstants;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -30,6 +34,7 @@ public class PODetailsListeners {
         // mở cho chỉnh sửa
         if (!status.isEnabled()) {
             status.setEnabled(true);
+            handleRibbon(view, true, "status");
             view.addMessage("doji.productionOrder.status.edit", ComponentState.MessageType.INFO);
             return;
         }
@@ -42,6 +47,7 @@ public class PODetailsListeners {
         entity.getDataDefinition().save(entity);
 
         status.setEnabled(false);
+        handleRibbon(view, false, "status");
 
         view.addMessage("doji.productionOrder.status.saved", ComponentState.MessageType.SUCCESS);
     }
@@ -68,7 +74,7 @@ public class PODetailsListeners {
 
             weight.setEnabled(true);
             worker.setEnabled(true);
-
+            handleRibbon(view, true, "weight"); // 🔥 ẨN changeStatus
             view.addMessage("doji.productionOrder.weight.edit",
                     ComponentState.MessageType.INFO);
 
@@ -95,6 +101,7 @@ public class PODetailsListeners {
         weight.setEnabled(false);
         worker.setEnabled(false);
 
+        handleRibbon(view, false, "weight"); // 🔥 ẨN changeStatus
         view.addMessage("doji.productionOrder.weight.saved",
                 ComponentState.MessageType.SUCCESS);
     }
@@ -105,6 +112,50 @@ public class PODetailsListeners {
         Entity po = poForm.getEntity();
 
         view.redirectTo("/doji/productionOrder." + args[0] + "?id=" + po.getId(), true, false);
+    }
+
+    private void handleRibbon(ViewDefinitionState view, boolean editing, String mode) {
+
+        WindowComponent window = (WindowComponent) view.getComponentByReference(QcadooViewConstants.L_WINDOW);
+        Ribbon ribbon = window.getRibbon();
+
+        RibbonGroup actions = ribbon.getGroupByName("actions");
+        RibbonGroup managements = ribbon.getGroupByName("managements");
+
+        // 👉 changeStatus mode
+        if ("status".equals(mode)) {
+
+            if (actions != null) {
+                for (RibbonActionItem item : actions.getItems()) {
+                    if ("save".equals(item.getName()) || "saveBack".equals(item.getName())) {
+                        item.setEnabled(!editing);
+                        item.requestUpdate(true);
+                    }
+                }
+            }
+
+            if (managements != null) {
+                for (RibbonActionItem item : managements.getItems()) {
+                    if ("changeWeight".equals(item.getName())) {
+                        item.setEnabled(!editing);
+                        item.requestUpdate(true);
+                    }
+                }
+            }
+        }
+
+        // 👉 changeWeight mode
+        if ("weight".equals(mode)) {
+
+            if (managements != null) {
+                for (RibbonActionItem item : managements.getItems()) {
+                    if ("changeStatus".equals(item.getName())) {
+                        item.setEnabled(!editing);
+                        item.requestUpdate(true);
+                    }
+                }
+            }
+        }
     }
 
 }
