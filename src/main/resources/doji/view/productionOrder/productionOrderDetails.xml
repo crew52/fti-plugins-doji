@@ -8,9 +8,8 @@
             </group>
             <group name="actions">
                 <bigButton name="save" icon="saveIcon24.png" state="enabled" action="#{form}.performSave;" accesskey="s" />
-                <smallButton name="saveBack" icon="saveBackIcon16.png" state="enabled" action="#{form}.performSave; #{window}.performBack;" />
+                <smallButton name="refresh" icon="updateIcon16.png" state="enabled" action="#{form}.performRefresh;" accesskey="r" />
                 <smallButton name="cancel" icon="cancelIcon16.png" state="enabled" action="#{form}.performCancel;" accesskey="x" />
-                <bigButton name="refresh" icon="updateIcon24.png" state="enabled" action="#{form}.performRefresh;" accesskey="r" />
             </group>
 
             <group name="managements">
@@ -63,6 +62,13 @@
                                 </layoutElement>
                             </component>
                         </component>
+                    </layoutElement>
+
+                    <layoutElement column="2" row="4" height="2">
+                        <component type="textarea" name="noteStatus" field="noteStatus" reference="noteStatus" defaultVisible="false"/>
+                    </layoutElement>
+                    <layoutElement column="2" row="6" height="2">
+                        <component type="textarea" name="noteWeight" field="noteWeight" reference="noteWeight" defaultVisible="false"/>
                     </layoutElement>
 
                     <layoutElement column="3" row="1" height="5">

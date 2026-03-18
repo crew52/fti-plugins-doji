@@ -31,6 +31,8 @@ public final class ProductionOrderFields {
 
     public static final String PRODUCTION_ORDER_CONTEXT = "productionOrderContext";
 
+    public static final String NOTE = "note";
+
     public static final class GoldType {
 
         private GoldType() {}

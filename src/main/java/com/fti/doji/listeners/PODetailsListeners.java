@@ -24,6 +24,8 @@ public class PODetailsListeners {
     public void changeStatus(final ViewDefinitionState view, final ComponentState state, final String[] args) {
 
         FieldComponent status = (FieldComponent) view.getComponentByReference(ProductionOrderFields.STATUS);
+        FieldComponent note = (FieldComponent) view.getComponentByReference(ProductionOrderFields.NOTE);
+        FieldComponent noteStatus = (FieldComponent) view.getComponentByReference("noteStatus");
 
         FormComponent form = (FormComponent) view.getComponentByReference(QcadooViewConstants.L_FORM);
 
@@ -34,6 +36,8 @@ public class PODetailsListeners {
         // mở cho chỉnh sửa
         if (!status.isEnabled()) {
             status.setEnabled(true);
+            noteStatus.setVisible(true);
+            note.setEnabled(false);
             handleRibbon(view, true, "status");
             view.addMessage("doji.productionOrder.status.edit", ComponentState.MessageType.INFO);
             return;
@@ -47,6 +51,8 @@ public class PODetailsListeners {
         entity.getDataDefinition().save(entity);
 
         status.setEnabled(false);
+        noteStatus.setVisible(false);
+        note.setEnabled(true);
         handleRibbon(view, false, "status");
 
         view.addMessage("doji.productionOrder.status.saved", ComponentState.MessageType.SUCCESS);
@@ -56,14 +62,15 @@ public class PODetailsListeners {
                              final ComponentState state,
                              final String[] args) {
 
-        FieldComponent weight =
-                (FieldComponent) view.getComponentByReference("weight");
+        FieldComponent weight = (FieldComponent) view.getComponentByReference("weight");
 
-        FieldComponent worker =
-                (FieldComponent) view.getComponentByReference("worker");
+        FieldComponent worker = (FieldComponent) view.getComponentByReference("worker");
 
-        FormComponent form =
-                (FormComponent) view.getComponentByReference("form");
+        FieldComponent note = (FieldComponent) view.getComponentByReference(ProductionOrderFields.NOTE);
+
+        FieldComponent noteWeight = (FieldComponent) view.getComponentByReference("noteWeight");
+
+        FormComponent form = (FormComponent) view.getComponentByReference(QcadooViewConstants.L_FORM);
 
         if (weight == null || worker == null || form == null) {
             return;
@@ -74,9 +81,10 @@ public class PODetailsListeners {
 
             weight.setEnabled(true);
             worker.setEnabled(true);
-            handleRibbon(view, true, "weight"); // 🔥 ẨN changeStatus
-            view.addMessage("doji.productionOrder.weight.edit",
-                    ComponentState.MessageType.INFO);
+            noteWeight.setVisible(true);
+            note.setEnabled(false);
+            handleRibbon(view, true, "weight");
+            view.addMessage("doji.productionOrder.weight.edit", ComponentState.MessageType.INFO);
 
             return;
         }
@@ -100,10 +108,11 @@ public class PODetailsListeners {
 
         weight.setEnabled(false);
         worker.setEnabled(false);
+        noteWeight.setVisible(false);
+        note.setEnabled(true);
 
-        handleRibbon(view, false, "weight"); // 🔥 ẨN changeStatus
-        view.addMessage("doji.productionOrder.weight.saved",
-                ComponentState.MessageType.SUCCESS);
+        handleRibbon(view, false, "weight");
+        view.addMessage("doji.productionOrder.weight.saved", ComponentState.MessageType.SUCCESS);
     }
 
     public void printPO(final ViewDefinitionState view, final ComponentState state, final String[] args) {
@@ -127,7 +136,7 @@ public class PODetailsListeners {
 
             if (actions != null) {
                 for (RibbonActionItem item : actions.getItems()) {
-                    if ("save".equals(item.getName()) || "saveBack".equals(item.getName())) {
+                    if ("save".equals(item.getName()) ) {
                         item.setEnabled(!editing);
                         item.requestUpdate(true);
                     }

@@ -46,6 +46,14 @@
         <string name="note">
             <validatesLength max="500"/>
         </string>
+
+        <string name="noteStatus">
+            <validatesLength max="500"/>
+        </string>
+
+        <string name="noteWeight">
+            <validatesLength max="500"/>
+        </string>
         <belongsTo name="productionOrderContext" plugin="doji" model="productionOrderContext"/>
     </fields>
 
