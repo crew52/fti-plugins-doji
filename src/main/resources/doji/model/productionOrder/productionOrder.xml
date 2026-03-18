@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model name="productionOrder"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns="http://schema.qcadoo.org/model" xsi:schemaLocation="http://schema.qcadoo.org/model http://schema.qcadoo.org/model.xsd">
+
+    <fields>
+        <string name="poNumber">
+            <validatesLength max="255"/>
+        </string>
+
+        <string name="productCode">
+            <validatesLength max="255"/>
+        </string>
+
+        <string name="productName">
+            <validatesLength max="255"/>
+        </string>
+
+        <string name="customerName">
+            <validatesLength max="255"/>
+        </string>
+
+        <date name="date"/>
+
+        <enum name="goldType" values="01VANG_TAY,02VANG_TA_DUC,03VANG_TA_NANO,04VANG_3D"/>
+
+        <enum name="operationType" values="01SAP,02DUC,03XUAT,04NHAP"/>
+
+        <decimal name="quantity"/>
+
+        <decimal name="weight"/>
+
+        <string name="worker">
+            <validatesLength max="255"/>
+        </string>
+
+        <enum name="inspectionStatus" values="01CHUA_CAN,02DA_CAN"/>
+
+        <enum name="status" values="01CHO_XU_LY,02DANG_XU_LY,03HOAN_THANH"/>
+
+        <date name="receiveDate"/>
+        <date name="dueDate"/>
+        <enum name="priority" values="01CAO,02TRUNG_BINH,03THAP"/>
+        <enum name="orderStatus" values="01DANG_SAN_XUAT"/>
+
+        <string name="note">
+            <validatesLength max="500"/>
+        </string>
+
+        <string name="noteStatus">
+            <validatesLength max="500"/>
+        </string>
+
+        <string name="noteWeight">
+            <validatesLength max="500"/>
+        </string>
+        <belongsTo name="productionOrderContext" plugin="doji" model="productionOrderContext"/>
+    </fields>
+
+    <identifier expression="#poNumber + ' - ' + #productCode"/>
+    <hooks>
+    </hooks>
+</model>

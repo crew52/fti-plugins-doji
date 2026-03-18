@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<model name="productionOrderContext"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xmlns="http://schema.qcadoo.org/model"
+       xsi:schemaLocation="http://schema.qcadoo.org/model http://schema.qcadoo.org/model.xsd">
+
+    <fields>
+        <enum name="goldType" values="01VANG_TAY,02VANG_TA_DUC,03VANG_TA_NANO,04VANG_3D"/>
+
+        <enum name="operationType" values="01SAP,02DUC,03XUAT,04NHAP"/>
+
+        <hasMany name="productionOrders" model="productionOrder"
+                 joinField="productionOrderContext" plugin="doji"/>
+
+        <hasMany name="productionOrderListDtos" model="productionOrderListDto"
+                 joinField="productionOrderContext" plugin="doji"/>
+                 
+        <boolean name="confirmed" default="false"/>
+    </fields>
+
+    <hooks/>
+
+</model>

@@ -1,10 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <plugin plugin="doji" group="framework" version="1.5-SNAPSHOT"
-	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns="http://schema.qcadoo.org/plugin"
-	xmlns:model="http://schema.qcadoo.org/modules/model" xmlns:view="http://schema.qcadoo.org/modules/view"
-	xmlns:menu="http://schema.qcadoo.org/modules/menu" xmlns:localization="http://schema.qcadoo.org/modules/localization"
-	xmlns:report="http://schema.qcadoo.org/modules/report"
-	xsi:schemaLocation="
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns="http://schema.qcadoo.org/plugin"
+	xmlns:model="http://schema.qcadoo.org/modules/model"
+	xmlns:view="http://schema.qcadoo.org/modules/view"
+	xmlns:menu="http://schema.qcadoo.org/modules/menu"
+	xmlns:localization="http://schema.qcadoo.org/modules/localization"
+	xmlns:report="http://schema.qcadoo.org/modules/report" xsi:schemaLocation="
        http://schema.qcadoo.org/plugin
        http://schema.qcadoo.org/plugin.xsd
        http://schema.qcadoo.org/modules/model
@@ -30,19 +32,20 @@
 
 	<modules>
 		<localization:translation path="locales" />
-		
-		<model:model model="doji" resource="model/doji.xml" />
-		
+
+		<model:model model="productionOrder" resource="model/productionOrder/productionOrder.xml" />
+		<model:model model="productionOrderContext" resource="model/productionOrder/productionOrderContext.xml" />
+		<model:model model="productionOrderListDto" resource="model/productionOrder/productionOrderListDto.xml" />
+
 		<menu:menu-category name="doji" />
 
-		<menu:menu-item name="doji" category="doji"
-			view="dojiList" />
+		<menu:menu-item name="productionOrder" category="doji" view="productionOrderList" />
 
-		<view:view resource="view/dojiList.xml" />
-		<view:view resource="view/dojiDetails.xml" />
-		
+		<view:view resource="view/productionOrder/productionOrderList.xml" />
+		<view:view resource="view/productionOrder/productionOrderDetails.xml" />
+
 		<view:resource uri="public/**/*" />
-		
+
 		<report:report-template name="sample" resource="report/sample.jrxml" />
 
 	</modules>
