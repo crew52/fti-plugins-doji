@@ -1,5 +1,6 @@
 package com.fti.doji.print;
 
+import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.math.BigDecimal;
 import java.text.SimpleDateFormat;
@@ -7,6 +8,9 @@ import java.util.Date;
 import java.util.Locale;
 import java.util.Map;
 
+import com.google.zxing.BarcodeFormat;
+import com.google.zxing.common.BitMatrix;
+import com.google.zxing.qrcode.QRCodeWriter;
 import com.lowagie.text.*;
 import com.lowagie.text.pdf.PdfPCell;
 import com.lowagie.text.pdf.PdfPTable;
@@ -77,45 +81,81 @@ public class ProductionOrderPdf extends ReportPdfView{
 
         Long id = Long.valueOf(model.get("id").toString());
 
-        Entity productionOrderEntity = dataDefinitionService
+        Entity productionOrder = dataDefinitionService
                 .get("doji", "productionOrder")
                 .get(id);
 
-        // ====== 1. HEADER TIME + DOCUMENT ======
-
-        PdfPTable headerTable = new PdfPTable(2);
+        // ===== HEADER + QR =====
+        PdfPTable headerTable = new PdfPTable(3);
         headerTable.setWidthPercentage(100);
+        headerTable.setWidths(new float[]{3, 5, 2});
 
-        SimpleDateFormat sdf = new SimpleDateFormat("M/d/yy, h:mm a");
-        String currentTime = sdf.format(new Date());
+        String currentTime = new SimpleDateFormat("dd/MM/yyyy HH:mm").format(new Date());
 
         PdfPCell leftCell = new PdfPCell(new Phrase(currentTime, FontUtils.getDejavuRegular9Dark()));
         leftCell.setBorder(PdfPCell.NO_BORDER);
-        leftCell.setHorizontalAlignment(Element.ALIGN_LEFT);
 
-        PdfPCell rightCell = new PdfPCell(
-                new Phrase("Phiếu công đoạn - " + productionOrderEntity.getStringField("productCode"), FontUtils.getDejavuBold10Dark()
-                )
-        );
+        PdfPCell centerCell = new PdfPCell(new Phrase(
+                "Phiếu công đoạn - " + productionOrder.getStringField("productCode"),
+                FontUtils.getDejavuBold10Dark()));
+        centerCell.setBorder(PdfPCell.NO_BORDER);
+        centerCell.setHorizontalAlignment(Element.ALIGN_CENTER);
+
+        // ===== QR =====
+        Image qrImage = null;
+        try {
+            String qrText = "Ma don: " + productionOrder.getStringField("productCode");
+
+            qrImage = generateQRCode(qrText);
+            qrImage.scaleAbsolute(60, 60);
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        PdfPCell rightCell;
+
+        if (qrImage != null) {
+            rightCell = new PdfPCell(qrImage);
+        } else {
+            rightCell = new PdfPCell(new Phrase(""));
+        }
         rightCell.setBorder(PdfPCell.NO_BORDER);
         rightCell.setHorizontalAlignment(Element.ALIGN_RIGHT);
 
         headerTable.addCell(leftCell);
+        headerTable.addCell(centerCell);
         headerTable.addCell(rightCell);
 
         document.add(headerTable);
-
         document.add(new Paragraph(" "));
 
-        // company info
         addCompanyInfo(document);
-        addProductionOrderInfo(document, productionOrderEntity, locale);
-        addProductInfo(document, productionOrderEntity, locale);
-        addNote(document, productionOrderEntity);
+        addProductionOrderInfo(document, productionOrder, locale);
+        addProductInfo(document, productionOrder, locale);
+        addNote(document, productionOrder);
         addSignatures(document);
         addFooter(document);
 
         return "productionOrder.pdf";
+    }
+
+    // ===== QR GENERATOR =====
+    private Image generateQRCode(String text) throws Exception {
+
+        QRCodeWriter writer = new QRCodeWriter();
+        BitMatrix matrix = writer.encode(text, BarcodeFormat.QR_CODE, 150, 150);
+
+        int width = matrix.getWidth();
+        int height = matrix.getHeight();
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                image.setRGB(x, y, matrix.get(x, y) ? 0x000000 : 0xFFFFFF);
+            }
+        }
+
+        return Image.getInstance(image, null);
     }
 
     private void addCompanyInfo(Document document) throws DocumentException {
